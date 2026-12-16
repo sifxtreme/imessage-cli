@@ -1,0 +1,8 @@
+imsg
+*.o
+.DS_Store
+contacts.json
+imsg-helper
+go/imsghelper
+imsg.new
+local/

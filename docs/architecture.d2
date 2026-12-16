@@ -1,0 +1,24 @@
+direction: down
+you: You or an AI agent\nrunning imsg { class: dim }
+cli: imsg { class: accent }
+rd: Reads { class: zone
+  direct: Direct read\nneeds Full Disk Access { class: accent }
+  sock: Socket\n~/.imsg/imsg.sock { class: dash }
+  daemon: imsgd\nLaunchAgent, has access { class: dim }
+  sock -> daemon { class: dash }
+}
+wr: Send and WhatsApp { class: zone
+  helper: imsg-helper\ndry run, stamp, verify { class: dim }
+  osa: osascript { class: dim }
+  msgs: Messages.app { class: dim }
+  helper -> osa
+  osa -> msgs
+}
+db: chat.db\nread-only { class: accent }
+you -> cli
+cli -> rd.direct: reads { class: accent }
+cli -> rd.sock: if denied { class: dash }
+cli -> wr.helper: send, wa
+rd.direct -> db { class: accent }
+rd.daemon -> db { class: dash }
+wr.helper -> db: read back { class: dash }

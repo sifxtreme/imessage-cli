@@ -1,0 +1,14 @@
+$ imsg chats -n 4
+2025-03-14 18:02  Weekend hike                        4 messages
+2025-03-14 18:40  Sam                                 212 messages
+2025-03-15 09:12  Riley                               87 messages
+2025-03-15 09:31  +15550100                           3 messages
+
+$ imsg thread sam -n 4
+2025-03-14 17:55  ← +15550101             Are we still on for Saturday?
+2025-03-14 18:02  → me                    Yes. 9am at the trailhead.
+2025-03-14 18:38  ← +15550101             Bringing coffee ⏎ and the map
+2025-03-14 18:40  → me                    Perfect, see you there
+
+$ imsg search trailhead
+2025-03-14 18:02  → me                    Yes. 9am at the trailhead.

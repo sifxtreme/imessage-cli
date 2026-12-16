@@ -1,0 +1,19 @@
+shape: sequence_diagram
+you: You or an AI agent
+cli: imsg
+helper: imsg-helper
+osa: osascript
+msgs: Messages.app
+db: chat.db
+you -> cli: imsg send --to alex "hi" { class: accent }
+cli -> helper: hand over
+helper -> cli: dry run: target and text { class: dash }
+cli -> you: nothing sent without --yes { class: dash }
+you -> cli: same command, --yes { class: accent }
+cli -> helper: hand over
+helper -> osa: text and target via argv
+osa -> msgs: AppleScript send
+helper -> db: read back { class: accent }
+db -> helper: in the right thread { class: dash }
+helper -> cli: sent, verified { class: dash }
+cli -> you: reported as sent { class: dash }
